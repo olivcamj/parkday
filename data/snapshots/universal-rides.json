@@ -1,0 +1,599 @@
+{
+  "_meta": {
+    "description": "Seed data for a one-day Universal Studios Florida + Islands of Adventure planner (party: 2 adults + 1 child ~48in).",
+    "heightSource": "universalorlando.com ride height requirements page, retrieved 2026-12-12",
+    "seatingConfidence": {
+      "sourced": "confirmed by a published source",
+      "likely": "well known vehicle layout, not re-verified; check the test seat or ask an attendant",
+      "unverified": "uncertain; confirm at the ride"
+    },
+    "trioTogether": "true = 3 riders can normally share one row or vehicle; false = the group will be split (e.g. 2 + 1)",
+    "companionUnderIn": "riders under this height need a Supervising Companion (14+) riding with them",
+    "queueTimesRideId": "fill from https://queue-times.com/parks.json then /parks/{id}/queue_times.json",
+    "closures": "Fast & Furious Supercharged (closed Aug 2026) and Hollywood Rip Ride Rockit (closed Aug 2025) are excluded. Harry Potter and the Forbidden Journey is scheduled closed Feb 8-19, 2027.",
+    "locker": "free-while-riding: free small locker for roughly the posted wait + ride time, charged after; paid: water-ride lockers, small fee; null: no required locker known. All-day rental lockers are at each park entrance (IOA: inside the gate, far left by stroller rental).",
+    "childSwap": "Every height-restricted ride offers Child Swap: tell the attendant BEFORE entering the line; the party waits together, one adult rides, then swaps with the adult who stayed with the child.",
+    "landsGraph": "Adjacent areas with ESTIMATED walking minutes between their centers. Rough guesses for proximity tags; refine with the official park map."
+  },
+  "events": [
+    {
+      "id": "grinchmas",
+      "name": "Grinchmas Who-liday Spectacular",
+      "park": "IOA",
+      "land": "Seuss Landing",
+      "durationMin": 30,
+      "schedule": "About hourly from 10:15am into early evening; check the app for that day's times",
+      "goodBreak": true
+    },
+    {
+      "id": "holiday-parade",
+      "name": "Universal's Holiday Parade featuring Macy's",
+      "park": "USF",
+      "land": "Hollywood / New York",
+      "schedule": "Most days 5:30pm; check the app",
+      "goodBreak": true
+    },
+    {
+      "id": "hogwarts-castle-show",
+      "name": "The Magic of Christmas at Hogwarts Castle",
+      "park": "IOA",
+      "land": "Hogsmeade",
+      "schedule": "Nighttime projection show; check the app",
+      "goodBreak": true
+    }
+  ],
+  "rides": [
+    {
+      "id": "minion-mayhem",
+      "name": "Despicable Me Minion Mayhem",
+      "park": "USF",
+      "land": "Minion Land",
+      "minHeightIn": 40,
+      "companionUnderIn": 48,
+      "trioTogether": true,
+      "seating": "Theater-style motion benches; under-40in guests can use stationary seats",
+      "seatingConfidence": "likely",
+      "thrill": 2,
+      "wet": false,
+      "queueTimesRideId": null,
+      "locker": null,
+      "childSwap": true
+    },
+    {
+      "id": "villain-con",
+      "name": "Illumination's Villain-Con Minion Blast",
+      "park": "USF",
+      "land": "Minion Land",
+      "minHeightIn": null,
+      "companionUnderIn": 48,
+      "trioTogether": true,
+      "seating": "Moving walkway shooting game",
+      "seatingConfidence": "likely",
+      "thrill": 1,
+      "wet": false,
+      "queueTimesRideId": null,
+      "locker": null,
+      "childSwap": false
+    },
+    {
+      "id": "race-through-ny",
+      "name": "Race Through New York Starring Jimmy Fallon",
+      "park": "USF",
+      "land": "New York",
+      "minHeightIn": 40,
+      "companionUnderIn": 48,
+      "trioTogether": true,
+      "seating": "Theater-style motion seating",
+      "seatingConfidence": "likely",
+      "thrill": 2,
+      "wet": false,
+      "queueTimesRideId": null,
+      "locker": null,
+      "childSwap": true
+    },
+    {
+      "id": "mummy",
+      "name": "Revenge of the Mummy",
+      "park": "USF",
+      "land": "New York",
+      "minHeightIn": 48,
+      "companionUnderIn": null,
+      "trioTogether": true,
+      "seating": "Rows of 4",
+      "seatingConfidence": "sourced",
+      "thrill": 4,
+      "wet": false,
+      "queueTimesRideId": null,
+      "locker": "free-while-riding",
+      "childSwap": true
+    },
+    {
+      "id": "gringotts",
+      "name": "Harry Potter and the Escape from Gringotts",
+      "park": "USF",
+      "land": "Diagon Alley",
+      "minHeightIn": 42,
+      "companionUnderIn": 48,
+      "trioTogether": true,
+      "seating": "3 rows per car, about 4 per row",
+      "seatingConfidence": "likely",
+      "thrill": 3,
+      "wet": false,
+      "queueTimesRideId": null,
+      "locker": "free-while-riding",
+      "childSwap": true
+    },
+    {
+      "id": "hogwarts-express",
+      "name": "Hogwarts Express (both stations)",
+      "park": "BOTH",
+      "land": "Diagon Alley / Hogsmeade",
+      "minHeightIn": null,
+      "companionUnderIn": null,
+      "trioTogether": true,
+      "seating": "Train compartments of about 8; needs a park-to-park ticket",
+      "seatingConfidence": "likely",
+      "thrill": 1,
+      "wet": false,
+      "queueTimesRideId": null,
+      "locker": null,
+      "childSwap": false
+    },
+    {
+      "id": "mib",
+      "name": "MEN IN BLACK Alien Attack",
+      "park": "USF",
+      "land": "World Expo",
+      "minHeightIn": 42,
+      "companionUnderIn": 48,
+      "trioTogether": true,
+      "seating": "6-seat cars (2 rows of 3)",
+      "seatingConfidence": "likely",
+      "thrill": 2,
+      "wet": false,
+      "queueTimesRideId": null,
+      "locker": "free-while-riding",
+      "childSwap": true
+    },
+    {
+      "id": "simpsons",
+      "name": "The Simpsons Ride",
+      "park": "USF",
+      "land": "Springfield",
+      "minHeightIn": 40,
+      "companionUnderIn": 48,
+      "trioTogether": true,
+      "seating": "8-seat simulator cars (2 rows of 4)",
+      "seatingConfidence": "likely",
+      "thrill": 3,
+      "wet": false,
+      "queueTimesRideId": null,
+      "locker": null,
+      "childSwap": true
+    },
+    {
+      "id": "kang-kodos",
+      "name": "Kang & Kodos' Twirl 'n' Hurl",
+      "park": "USF",
+      "land": "Springfield",
+      "minHeightIn": null,
+      "companionUnderIn": 48,
+      "trioTogether": null,
+      "seating": "Spinning saucers",
+      "seatingConfidence": "unverified",
+      "thrill": 1,
+      "wet": false,
+      "queueTimesRideId": null,
+      "locker": null,
+      "childSwap": false
+    },
+    {
+      "id": "et",
+      "name": "E.T. Adventure",
+      "park": "USF",
+      "land": "Woody Woodpecker's KidZone area",
+      "minHeightIn": 34,
+      "companionUnderIn": 48,
+      "trioTogether": true,
+      "seating": "Bike-style rows",
+      "seatingConfidence": "likely",
+      "thrill": 1,
+      "wet": false,
+      "queueTimesRideId": null,
+      "locker": null,
+      "childSwap": true
+    },
+    {
+      "id": "transformers",
+      "name": "TRANSFORMERS: The Ride-3D",
+      "park": "USF",
+      "land": "Production Central",
+      "minHeightIn": 40,
+      "companionUnderIn": 48,
+      "trioTogether": true,
+      "seating": "Rows of 4",
+      "seatingConfidence": "likely",
+      "thrill": 3,
+      "wet": false,
+      "queueTimesRideId": null,
+      "locker": null,
+      "childSwap": true
+    },
+    {
+      "id": "trolls",
+      "name": "Trolls Trollercoaster",
+      "park": "USF",
+      "land": "DreamWorks Land",
+      "minHeightIn": 36,
+      "companionUnderIn": 48,
+      "trioTogether": false,
+      "seating": "Small family coaster, 2 per row",
+      "seatingConfidence": "likely",
+      "thrill": 2,
+      "wet": false,
+      "queueTimesRideId": null,
+      "locker": null,
+      "childSwap": true
+    },
+    {
+      "id": "spider-man",
+      "name": "The Amazing Adventures of Spider-Man",
+      "park": "IOA",
+      "land": "Marvel Super Hero Island",
+      "minHeightIn": 40,
+      "companionUnderIn": 48,
+      "trioTogether": true,
+      "seating": "Cars with 2 rows of 4",
+      "seatingConfidence": "likely",
+      "thrill": 2,
+      "wet": false,
+      "queueTimesRideId": null,
+      "locker": null,
+      "childSwap": true
+    },
+    {
+      "id": "hulk",
+      "name": "The Incredible Hulk Coaster",
+      "park": "IOA",
+      "land": "Marvel Super Hero Island",
+      "minHeightIn": 54,
+      "companionUnderIn": null,
+      "trioTogether": false,
+      "seating": "Rows of 2",
+      "seatingConfidence": "likely",
+      "thrill": 5,
+      "wet": false,
+      "queueTimesRideId": null,
+      "locker": "free-while-riding",
+      "childSwap": true
+    },
+    {
+      "id": "doom",
+      "name": "Doctor Doom's Fearfall",
+      "park": "IOA",
+      "land": "Marvel Super Hero Island",
+      "minHeightIn": 52,
+      "companionUnderIn": null,
+      "trioTogether": true,
+      "seating": "Rows of 4 facing out",
+      "seatingConfidence": "likely",
+      "thrill": 4,
+      "wet": false,
+      "queueTimesRideId": null,
+      "locker": null,
+      "childSwap": true
+    },
+    {
+      "id": "popeye",
+      "name": "Popeye & Bluto's Bilge-Rat Barges",
+      "park": "IOA",
+      "land": "Toon Lagoon",
+      "minHeightIn": 42,
+      "companionUnderIn": 48,
+      "trioTogether": true,
+      "seating": "Round rafts of about 12",
+      "seatingConfidence": "likely",
+      "thrill": 2,
+      "wet": true,
+      "queueTimesRideId": null,
+      "locker": null,
+      "childSwap": true
+    },
+    {
+      "id": "dudley",
+      "name": "Dudley Do-Right's Ripsaw Falls",
+      "park": "IOA",
+      "land": "Toon Lagoon",
+      "minHeightIn": 44,
+      "companionUnderIn": 48,
+      "trioTogether": true,
+      "seating": "Logs of up to 5 in single file (together, but one behind another)",
+      "seatingConfidence": "sourced",
+      "thrill": 3,
+      "wet": true,
+      "queueTimesRideId": null,
+      "locker": "paid",
+      "childSwap": true
+    },
+    {
+      "id": "kong",
+      "name": "Skull Island: Reign of Kong",
+      "park": "IOA",
+      "land": "Skull Island",
+      "minHeightIn": 36,
+      "companionUnderIn": 48,
+      "trioTogether": true,
+      "seating": "Large trucks carrying up to 72",
+      "seatingConfidence": "sourced",
+      "thrill": 3,
+      "wet": false,
+      "note": "Reopened Sept 18, 2026 without its Kong animatronic finale",
+      "queueTimesRideId": null,
+      "locker": null,
+      "childSwap": true
+    },
+    {
+      "id": "jp-river",
+      "name": "Jurassic Park River Adventure",
+      "park": "IOA",
+      "land": "Jurassic Park",
+      "minHeightIn": 42,
+      "companionUnderIn": 48,
+      "trioTogether": true,
+      "seating": "Boats with rows of about 5",
+      "seatingConfidence": "likely",
+      "thrill": 3,
+      "wet": true,
+      "note": "Closed since Jan 5, 2026; Universal's calendar lists it closed through Dec 16, 2026. Confirm in the app the morning of Dec 19",
+      "queueTimesRideId": null,
+      "locker": "paid",
+      "childSwap": true
+    },
+    {
+      "id": "velocicoaster",
+      "name": "Jurassic World VelociCoaster",
+      "park": "IOA",
+      "land": "Jurassic Park",
+      "minHeightIn": 51,
+      "companionUnderIn": null,
+      "trioTogether": false,
+      "seating": "Rows of 4 (but height rules out the child)",
+      "seatingConfidence": "likely",
+      "thrill": 5,
+      "wet": false,
+      "queueTimesRideId": null,
+      "locker": "free-while-riding",
+      "childSwap": true
+    },
+    {
+      "id": "pteranodon",
+      "name": "Pteranodon Flyers",
+      "park": "IOA",
+      "land": "Jurassic Park",
+      "minHeightIn": 36,
+      "maxHeightIn": 56,
+      "companionUnderIn": 48,
+      "trioTogether": false,
+      "seating": "2-seat gliders; adults over 56in may only ride with a qualifying child, so only one adult can join",
+      "seatingConfidence": "sourced",
+      "thrill": 1,
+      "wet": false,
+      "queueTimesRideId": null,
+      "locker": null,
+      "childSwap": true
+    },
+    {
+      "id": "forbidden-journey",
+      "name": "Harry Potter and the Forbidden Journey",
+      "park": "IOA",
+      "land": "Hogsmeade",
+      "minHeightIn": 48,
+      "companionUnderIn": null,
+      "trioTogether": true,
+      "seating": "Benches of 4",
+      "seatingConfidence": "likely",
+      "thrill": 4,
+      "wet": false,
+      "queueTimesRideId": null,
+      "locker": "free-while-riding",
+      "childSwap": true
+    },
+    {
+      "id": "hippogriff",
+      "name": "Flight of the Hippogriff",
+      "park": "IOA",
+      "land": "Hogsmeade",
+      "minHeightIn": 36,
+      "companionUnderIn": 48,
+      "trioTogether": false,
+      "seating": "Family coaster, 2 per row",
+      "seatingConfidence": "likely",
+      "thrill": 2,
+      "wet": false,
+      "queueTimesRideId": null,
+      "locker": null,
+      "childSwap": true
+    },
+    {
+      "id": "hagrid",
+      "name": "Hagrid's Magical Creatures Motorbike Adventure",
+      "park": "IOA",
+      "land": "Hogsmeade",
+      "minHeightIn": 48,
+      "companionUnderIn": null,
+      "trioTogether": false,
+      "seating": "Motorbike + sidecar, 2 per vehicle; a group of 3 rides 2 + 1",
+      "seatingConfidence": "likely",
+      "thrill": 4,
+      "wet": false,
+      "queueTimesRideId": null,
+      "locker": "free-while-riding",
+      "childSwap": true
+    },
+    {
+      "id": "cat-in-hat",
+      "name": "The Cat in the Hat",
+      "park": "IOA",
+      "land": "Seuss Landing",
+      "minHeightIn": 36,
+      "companionUnderIn": 48,
+      "trioTogether": null,
+      "seating": "Spinning couches",
+      "seatingConfidence": "unverified",
+      "thrill": 1,
+      "wet": false,
+      "queueTimesRideId": null,
+      "locker": null,
+      "childSwap": true
+    },
+    {
+      "id": "seuss-trolley",
+      "name": "The High in the Sky Seuss Trolley Train Ride!",
+      "park": "IOA",
+      "land": "Seuss Landing",
+      "minHeightIn": 36,
+      "companionUnderIn": 48,
+      "trioTogether": null,
+      "seating": "Small trolley cars",
+      "seatingConfidence": "unverified",
+      "thrill": 1,
+      "wet": false,
+      "queueTimesRideId": null,
+      "locker": null,
+      "childSwap": true
+    },
+    {
+      "id": "one-fish",
+      "name": "One Fish, Two Fish, Red Fish, Blue Fish",
+      "park": "IOA",
+      "land": "Seuss Landing",
+      "minHeightIn": null,
+      "companionUnderIn": 48,
+      "trioTogether": null,
+      "seating": "Fish vehicles",
+      "seatingConfidence": "unverified",
+      "thrill": 1,
+      "wet": true,
+      "queueTimesRideId": null,
+      "locker": null,
+      "childSwap": false
+    },
+    {
+      "id": "caro-seuss-el",
+      "name": "Caro-Seuss-el",
+      "park": "IOA",
+      "land": "Seuss Landing",
+      "minHeightIn": null,
+      "companionUnderIn": 48,
+      "trioTogether": false,
+      "seating": "Carousel creatures, 1-2 per seat",
+      "seatingConfidence": "likely",
+      "thrill": 1,
+      "wet": false,
+      "queueTimesRideId": null,
+      "locker": null,
+      "childSwap": false
+    }
+  ],
+  "lands": {
+    "IOA": {
+      "order": "loop",
+      "edges": [
+        [
+          "Port of Entry",
+          "Seuss Landing",
+          4
+        ],
+        [
+          "Seuss Landing",
+          "Hogsmeade",
+          6
+        ],
+        [
+          "Hogsmeade",
+          "Jurassic Park",
+          4
+        ],
+        [
+          "Jurassic Park",
+          "Skull Island",
+          3
+        ],
+        [
+          "Skull Island",
+          "Toon Lagoon",
+          3
+        ],
+        [
+          "Toon Lagoon",
+          "Marvel Super Hero Island",
+          3
+        ],
+        [
+          "Marvel Super Hero Island",
+          "Port of Entry",
+          4
+        ]
+      ]
+    },
+    "USF": {
+      "order": "loop",
+      "edges": [
+        [
+          "Production Central",
+          "Minion Land",
+          2
+        ],
+        [
+          "Minion Land",
+          "New York",
+          3
+        ],
+        [
+          "New York",
+          "San Francisco",
+          4
+        ],
+        [
+          "San Francisco",
+          "Diagon Alley",
+          3
+        ],
+        [
+          "Diagon Alley",
+          "World Expo",
+          4
+        ],
+        [
+          "World Expo",
+          "Springfield",
+          2
+        ],
+        [
+          "Springfield",
+          "DreamWorks Land",
+          4
+        ],
+        [
+          "DreamWorks Land",
+          "Woody Woodpecker's KidZone area",
+          2
+        ],
+        [
+          "Woody Woodpecker's KidZone area",
+          "Hollywood",
+          4
+        ],
+        [
+          "Hollywood",
+          "Production Central",
+          3
+        ]
+      ]
+    },
+    "trainLink": [
+      "Diagon Alley",
+      "Hogsmeade"
+    ]
+  }
+}

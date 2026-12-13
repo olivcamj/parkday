@@ -1,0 +1,215 @@
+/* ==========================================================================
+   Park Day design system
+   --------------------------------------------------------------------------
+   Every token in @theme becomes a utility:
+     --color-coral      → bg-coral, text-coral, border-coral …
+     --shadow-ink       → shadow-ink
+     --font-display     → font-display
+     --radius-panel     → rounded-panel
+     --animate-wave     → animate-wave
+   Rule: components use tokens, never raw hex.
+   Fonts are loaded with next/font in app/layout.tsx and exposed as
+   --font-bangers, --font-shantell, --font-nunito.
+   ========================================================================== */
+
+@import "tailwindcss";
+
+@theme {
+  /* ---- Core palette ---------------------------------------------------- */
+  --color-cream: #fff8ee;        /* page background */
+  --color-ink: #1b1f3b;          /* text, ink borders, hard shadows */
+  --color-slate: #5b5f78;        /* secondary text (4.5:1 on cream) */
+  --color-sand: #e6d7c2;         /* subtle dividers. Pending swap: Mist #d6d8ea */
+  --color-white: #ffffff;
+
+  --color-coral: #e8463a;        /* "go now", primary actions, celebration */
+  --color-coral-dark: #b8302a;
+  --color-sunshine: #ffc93c;     /* stars, kid buttons, comic titles */
+  --color-sunshine-dark: #d9a21a;
+  --color-caption: #ffe45c;      /* narrator caption boxes, SFX bursts */
+
+  --color-lagoon: #0e7c77;       /* Islands of Adventure */
+  --color-studio: #4b4fa8;       /* Universal Studios, Quest header */
+
+  --color-night: #2a2f5e;        /* dark panels (side quests, holo screen) */
+  --color-night-line: #3e4480;
+  --color-mist-text: #c9cbe0;    /* secondary text on night/studio */
+  --color-mint: #7fd4c1;
+  --color-blush: #ff8fb1;
+
+  /* ---- Status badges (fg / bg pairs, all ≥ 4.5:1) ----------------------- */
+  --color-together: #17703f;
+  --color-together-bg: #ddf3e5;
+  --color-split: #8a5300;
+  --color-split-bg: #fff0d1;
+  --color-swap: #6a2fc0;
+  --color-swap-bg: #eee4fb;
+  --color-check: #b8420e;
+  --color-check-ring: #e36b2c;
+  --color-short: #4b5060;
+  --color-short-bg: #ecedf0;
+  --color-ask: #1d5fb8;
+  --color-ask-bg: #e1ecfb;
+
+  /* ---- Type ------------------------------------------------------------ */
+  --font-display: var(--font-bangers), "Bangers", system-ui, sans-serif;     /* titles, numbers, SFX */
+  --font-bubble: var(--font-shantell), "Shantell Sans", system-ui, sans-serif; /* speech bubbles */
+  --font-body: var(--font-nunito), "Nunito", system-ui, sans-serif;         /* everything else */
+
+  /* ---- Comic ink: hard offset shadows ---------------------------------- */
+  --shadow-ink-sm: 2px 2px 0 var(--color-ink);
+  --shadow-ink: 3px 3px 0 var(--color-ink);
+  --shadow-ink-lg: 4px 4px 0 var(--color-ink);
+  --shadow-ink-xl: 6px 6px 0 var(--color-ink);
+  --shadow-coral: 4px 4px 0 var(--color-coral);
+  --shadow-done: 4px 4px 0 var(--color-together);
+
+  /* ---- Radii ----------------------------------------------------------- */
+  --radius-panel: 10px;          /* cards, buttons */
+  --radius-bubble: 22px;         /* speech bubbles */
+
+  /* ---- Motion ---------------------------------------------------------- */
+  --animate-pop: pop 0.5s ease-out both;
+  --animate-burst: burst 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+  --animate-wave: wave 2.6s ease-in-out infinite;
+  --animate-wink: wink 2.6s ease-in-out infinite;
+  --animate-pulse-dot: pulse-dot 1.2s ease-in-out infinite;
+  --animate-shake: shake 0.8s ease-in-out;
+  --animate-confetti: confetti-fall 1.8s ease-in forwards;
+  --animate-dots: dots 1.2s ease-in-out infinite;
+
+  @keyframes pop {
+    0% { transform: scale(0.4) rotate(-6deg); opacity: 0; }
+    60% { transform: scale(1.1) rotate(2deg); opacity: 1; }
+    100% { transform: scale(1) rotate(-2deg); }
+  }
+  @keyframes burst {
+    0% { transform: scale(0.2) rotate(-20deg); }
+    70% { transform: scale(1.15) rotate(4deg); }
+    100% { transform: scale(1) rotate(-4deg); }
+  }
+  @keyframes wave {
+    0%, 45%, 100% { transform: rotate(0); }
+    6%, 18% { transform: rotate(-28deg); }
+    12%, 24% { transform: rotate(14deg); }
+    30% { transform: rotate(0); }
+  }
+  @keyframes wink {
+    0%, 58%, 70%, 100% { transform: scaleY(1); }
+    61%, 67% { transform: scaleY(0.12); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translate(0, 0) rotate(0); }
+    20%, 60% { transform: translate(8px, -2px) rotate(3deg); }
+    10%, 30%, 50% { transform: translate(-9px, 2px) rotate(-3deg); }
+    40%, 80% { transform: translate(6px, -1px) rotate(2deg); }
+  }
+  @keyframes confetti-fall {
+    0% { transform: translateY(-40px) rotate(0); }
+    100% { transform: translateY(110vh) rotate(720deg); }
+  }
+  @keyframes dots {
+    0%, 20%, 100% { opacity: 0.2; }
+    50% { opacity: 1; }
+  }
+  /* Comet zoom + spinner (used by components/comet/*) */
+  @keyframes path-travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+  @keyframes dust-pop {
+    0% { opacity: 0; transform: scale(0.3); }
+    12% { opacity: 1; transform: scale(1.25); }
+    100% { opacity: 0; transform: translateY(26px) scale(0.2); }
+  }
+  @keyframes spin-cw { to { transform: rotate(360deg); } }
+  @keyframes spin-ccw { to { transform: rotate(-360deg); } }
+}
+
+/* ---- Utilities ---------------------------------------------------------- */
+
+/* Thick ink outline used on every comic element */
+@utility ink-border {
+  border: 2.5px solid var(--color-ink);
+}
+@utility ink-border-thick {
+  border: 3px solid var(--color-ink);
+}
+
+/* Halftone dot backgrounds: dark-on-light and light-on-dark */
+@utility halftone {
+  background-image: radial-gradient(rgb(27 31 59 / 0.18) 1.6px, transparent 1.8px);
+  background-size: 9px 9px;
+}
+@utility halftone-light {
+  background-image: radial-gradient(rgb(255 255 255 / 0.16) 1.6px, transparent 1.8px);
+  background-size: 9px 9px;
+}
+
+/* Comic title text: yellow fill + ink outline + offset shadow */
+@utility comic-outline {
+  text-shadow:
+    3px 3px 0 var(--color-ink),
+    -1.5px -1.5px 0 var(--color-ink),
+    1.5px -1.5px 0 var(--color-ink),
+    -1.5px 1.5px 0 var(--color-ink);
+}
+
+/* Pressed comic button: shadow collapses, element moves into it */
+@utility press {
+  transition: transform 80ms ease, box-shadow 80ms ease;
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+}
+
+/* For motion-path animations (Comet zoom, spinner) */
+@utility on-path {
+  position: absolute;
+  left: 0;
+  top: 0;
+  offset-anchor: center;
+  offset-rotate: 0deg;
+}
+
+/* ---- Base --------------------------------------------------------------- */
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-weight: 700;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sunshine);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px var(--color-ink);
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* ---- Reduced motion: keep it usable, drop the flair --------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-motion="decor"] {
+    display: none !important;
+  }
+}
