@@ -6,7 +6,10 @@ export { Chip } from "./ui/Chip";
 export { TextInput } from "./ui/TextInput";
 
 // comic
-
+export { CaptionBox } from "./comic/CaptionBox";
+export { SpeechBubble } from "./comic/SpeechBubble";
+export { SfxBurst } from "./comic/SfxBurst";
+export { ComicTitle, SectionHeading } from "./comic/ComicTitle";
 
 // comet
 export { Comet, Sparkle, type CometMood } from "./comet/Comet";
