@@ -1,5 +1,5 @@
 // The app's saved state: which park you're looking at, who's in the party, the before-you-go checklist,
-// Ride Quest progress, and saved spots (parking, lockers, meeting points).
+// Ride Quest progress, and saved spots (parking, lockers, meet-up spots).
 // Saved to localStorage on the phone, so it survives closing the app or losing signal in the park.
 
 import { useSyncExternalStore } from "react";
@@ -23,16 +23,31 @@ export interface ChecklistItem {
   done: boolean;
 }
 
-export type SavedSpotKind = "parking" | "locker" | "meeting" | "other";
-
-export interface SavedSpot {
-  id: string;
-  kind: SavedSpotKind;
-  label: string;           // e.g. "Parking", "VelociCoaster locker"
-  details: string;         // e.g. "Jurassic Park garage, level 3, row 412" or "Locker 2187"
-  park: ParkCode | null;   // null = not inside a park (parking garage, CityWalk)
+// Where the car is. Every field is optional text, because garages label things differently.
+export interface ParkingSpot {
+  garage: string;          // e.g. "North"
+  section: string;         // e.g. "Minions"
+  level: string;           // e.g. "4"
+  row: string;             // e.g. "12"
+  photo: string | null;    // photo of the garage sign, as a small JPEG data URL; null = no photo
   savedAt: string;         // ISO 8601 time it was saved
 }
+
+export type ParkingFields = Pick<ParkingSpot, "garage" | "section" | "level" | "row">;
+
+export interface Locker {
+  id: string;
+  type: "ride" | "all-day";  // ride = small locker at a ride's entrance; all-day = rental by the park gate
+  rideId: string | null;     // ride id from universal-rides.json (ride lockers only)
+  label: string;             // e.g. "Forbidden Journey" or "All-day"
+  park: ParkCode;
+  number: string;            // locker number, e.g. "218"
+  note: string;              // where it is, e.g. "Inside the gate, far left by stroller rental"
+  freeUntil: string | null;  // ISO 8601 time the free period ends (free-while-riding lockers); null = no timer
+  savedAt: string;
+}
+
+export type NewLocker = Omit<Locker, "id" | "savedAt">;
 
 // The saved data (everything below gets written to localStorage).
 export interface ParkDayData {
@@ -41,7 +56,9 @@ export interface ParkDayData {
   checklist: ChecklistItem[];
   completedRides: Record<string, string>; // ride id from universal-rides.json -> ISO time it was completed
   hasUnseenQuestProgress: boolean;        // shows the dot on the Quest tab until the Quest screen is opened
-  savedSpots: SavedSpot[];
+  parking: ParkingSpot | null;
+  lockers: Locker[];                      // newest first
+  meetingSpots: Record<ParkCode, string>; // where to meet if the group gets split up, per park; "" = not picked
 }
 
 export interface ParkDayActions {
@@ -65,10 +82,18 @@ export interface ParkDayActions {
   markQuestSeen: () => void;
   resetQuest: () => void;
 
-  // Saved spots
-  saveSpot: (spot: Omit<SavedSpot, "id" | "savedAt">) => string;
-  updateSavedSpot: (spotId: string, changes: Partial<Omit<SavedSpot, "id" | "savedAt">>) => void;
-  removeSavedSpot: (spotId: string) => void;
+  // Parking
+  saveParking: (fields: ParkingFields) => void;   // keeps an existing photo
+  setParkingPhoto: (photo: string | null) => void; // creates the parking spot if there isn't one yet
+  clearParking: () => void;
+
+  // Lockers
+  addLocker: (locker: NewLocker) => string;
+  updateLocker: (lockerId: string, changes: Partial<NewLocker>) => void;
+  removeLocker: (lockerId: string) => void;
+
+  // Meet-up spots
+  setMeetingSpot: (park: ParkCode, place: string) => void;
 }
 
 export type ParkDayState = ParkDayData & ParkDayActions;
@@ -97,7 +122,9 @@ export function createDefaultData(): ParkDayData {
     checklist: DEFAULT_CHECKLIST.map((item) => ({ ...item })),
     completedRides: {},
     hasUnseenQuestProgress: false,
-    savedSpots: [],
+    parking: null,
+    lockers: [],
+    meetingSpots: { IOA: "", USF: "" },
   };
 }
 
@@ -114,7 +141,22 @@ function createId(): string {
 const STORAGE_KEY = "parkday-store";
 
 // Bump this when the shape of ParkDayData changes, and add a migrate step to persist() below.
-const STORAGE_VERSION = 1;
+// 1 -> 2: savedSpots (never used by any screen) became parking, lockers and meetingSpots.
+const STORAGE_VERSION = 2;
+
+/** Upgrades data saved by an older version of the app to the current shape. */
+export function migrateSavedData(savedState: unknown, savedVersion: number): ParkDayData {
+  const oldData = { ...(savedState as Record<string, unknown>) };
+
+  if (savedVersion < 2) {
+    delete oldData.savedSpots;
+  }
+
+  // Anything missing from the old data gets its starting value.
+  return { ...createDefaultData(), ...oldData } as ParkDayData;
+}
+
+const EMPTY_PARKING_FIELDS: ParkingFields = { garage: "", section: "", level: "", row: "" };
 
 // ---------- The store ----------
 
@@ -207,31 +249,56 @@ export function createParkDayStore(storage?: StateStorage) {
           set({ completedRides: {}, hasUnseenQuestProgress: false });
         },
 
-        // ----- Saved spots -----
-        saveSpot: (spot) => {
-          const spotId = createId();
-          const newSpot: SavedSpot = { ...spot, id: spotId, savedAt: new Date().toISOString() };
-
-          // Newest first, so the spot you just saved is at the top of the Saved tab.
-          set((state) => ({ savedSpots: [newSpot, ...state.savedSpots] }));
-
-          return spotId;
-        },
-
-        updateSavedSpot: (spotId, changes) => {
+        // ----- Parking -----
+        saveParking: (fields) => {
           set((state) => ({
-            savedSpots: state.savedSpots.map((spot) => (spot.id === spotId ? { ...spot, ...changes } : spot)),
+            parking: { ...fields, photo: state.parking?.photo ?? null, savedAt: new Date().toISOString() },
           }));
         },
 
-        removeSavedSpot: (spotId) => {
-          set((state) => ({ savedSpots: state.savedSpots.filter((spot) => spot.id !== spotId) }));
+        setParkingPhoto: (photo) => {
+          set((state) => ({
+            parking: state.parking
+              ? { ...state.parking, photo }
+              : { ...EMPTY_PARKING_FIELDS, photo, savedAt: new Date().toISOString() },
+          }));
+        },
+
+        clearParking: () => {
+          set({ parking: null });
+        },
+
+        // ----- Lockers -----
+        addLocker: (locker) => {
+          const lockerId = createId();
+          const newLocker: Locker = { ...locker, id: lockerId, savedAt: new Date().toISOString() };
+
+          // Newest first, so the locker you just rented is at the top.
+          set((state) => ({ lockers: [newLocker, ...state.lockers] }));
+
+          return lockerId;
+        },
+
+        updateLocker: (lockerId, changes) => {
+          set((state) => ({
+            lockers: state.lockers.map((locker) => (locker.id === lockerId ? { ...locker, ...changes } : locker)),
+          }));
+        },
+
+        removeLocker: (lockerId) => {
+          set((state) => ({ lockers: state.lockers.filter((locker) => locker.id !== lockerId) }));
+        },
+
+        // ----- Meet-up spots -----
+        setMeetingSpot: (park, place) => {
+          set((state) => ({ meetingSpots: { ...state.meetingSpots, [park]: place } }));
         },
       }),
       {
         name: STORAGE_KEY,
         version: STORAGE_VERSION,
         storage: jsonStorage,
+        migrate: migrateSavedData,
 
         // Only save the data, not the action functions.
         partialize: (state): ParkDayData => ({
@@ -240,7 +307,9 @@ export function createParkDayStore(storage?: StateStorage) {
           checklist: state.checklist,
           completedRides: state.completedRides,
           hasUnseenQuestProgress: state.hasUnseenQuestProgress,
-          savedSpots: state.savedSpots,
+          parking: state.parking,
+          lockers: state.lockers,
+          meetingSpots: state.meetingSpots,
         }),
 
         // Don't read localStorage while the page is first drawn. The server has no localStorage, so the

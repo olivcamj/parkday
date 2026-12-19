@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { StateStorage } from "zustand/middleware";
-import { createParkDayStore, type ParkDayStore } from "./park-day-store";
+import { createParkDayStore, type NewLocker, type ParkDayStore } from "./park-day-store";
 
 // A pretend localStorage that keeps everything in memory, so each test starts empty.
 function createMemoryStorage() {
@@ -41,7 +41,9 @@ describe("starting data", () => {
     expect(state.checklist.length).toBeGreaterThan(0);
     expect(state.checklist.every((item) => !item.done)).toBe(true);
     expect(state.completedRides).toEqual({});
-    expect(state.savedSpots).toEqual([]);
+    expect(state.parking).toBeNull();
+    expect(state.lockers).toEqual([]);
+    expect(state.meetingSpots).toEqual({ IOA: "", USF: "" });
   });
 
   it("gives each new store its own copy of the starting data", () => {
@@ -64,7 +66,7 @@ describe("park toggle", () => {
 
   it("loads saved data from before selectedPark existed, keeping the starting park", async () => {
     // What an older version of the app saved: everything except selectedPark.
-    const olderSave = { state: { party: store.getState().party, savedSpots: [] }, version: 1 };
+    const olderSave = { state: { party: store.getState().party }, version: 2 };
 
     memory.storage.setItem("parkday-store", JSON.stringify(olderSave));
 
@@ -172,34 +174,112 @@ describe("quest", () => {
   });
 });
 
-describe("saved spots", () => {
-  it("saves a spot with an id and time, newest first", () => {
-    store.getState().saveSpot({ kind: "parking", label: "Parking", details: "Level 3, row 412", park: null });
-    const lockerId = store.getState().saveSpot({ kind: "locker", label: "VelociCoaster", details: "Locker 2187", park: "IOA" });
+const NORTH_GARAGE = { garage: "North", section: "Minions", level: "4", row: "12" };
 
-    const savedSpots = store.getState().savedSpots;
+const RIDE_LOCKER: NewLocker = {
+  type: "ride",
+  rideId: "forbidden-journey",
+  label: "Forbidden Journey",
+  park: "IOA",
+  number: "218",
+  note: "",
+  freeUntil: "2026-12-19T15:30:00.000Z",
+};
 
-    expect(savedSpots.map((spot) => spot.kind)).toEqual(["locker", "parking"]);
-    expect(savedSpots[0].id).toBe(lockerId);
-    expect(Number.isNaN(Date.parse(savedSpots[0].savedAt))).toBe(false);
+describe("parking", () => {
+  it("saves the garage, section, level and row with the time", () => {
+    store.getState().saveParking(NORTH_GARAGE);
+
+    const parking = store.getState().parking;
+
+    expect(parking).toMatchObject({ ...NORTH_GARAGE, photo: null });
+    expect(Number.isNaN(Date.parse(parking?.savedAt ?? ""))).toBe(false);
   });
 
-  it("gives every saved spot a different id", () => {
-    const spotIds = Array.from({ length: 50 }, () =>
-      store.getState().saveSpot({ kind: "other", label: "Spot", details: "", park: null }),
-    );
+  it("keeps the photo when the fields are changed", () => {
+    store.getState().saveParking(NORTH_GARAGE);
+    store.getState().setParkingPhoto("data:image/jpeg;base64,abc");
 
-    expect(new Set(spotIds).size).toBe(50);
+    store.getState().saveParking({ ...NORTH_GARAGE, row: "14" });
+
+    expect(store.getState().parking).toMatchObject({ row: "14", photo: "data:image/jpeg;base64,abc" });
   });
 
-  it("updates and removes a spot", () => {
-    const spotId = store.getState().saveSpot({ kind: "meeting", label: "Meet here", details: "Hogwarts Express", park: "IOA" });
+  it("can save just a photo of the sign", () => {
+    store.getState().setParkingPhoto("data:image/jpeg;base64,abc");
 
-    store.getState().updateSavedSpot(spotId, { details: "Hogsmeade station" });
-    expect(store.getState().savedSpots[0].details).toBe("Hogsmeade station");
+    expect(store.getState().parking).toMatchObject({ garage: "", row: "", photo: "data:image/jpeg;base64,abc" });
+  });
 
-    store.getState().removeSavedSpot(spotId);
-    expect(store.getState().savedSpots).toEqual([]);
+  it("removes the photo, or clears the whole spot", () => {
+    store.getState().saveParking(NORTH_GARAGE);
+    store.getState().setParkingPhoto("data:image/jpeg;base64,abc");
+
+    store.getState().setParkingPhoto(null);
+    expect(store.getState().parking).toMatchObject({ garage: "North", photo: null });
+
+    store.getState().clearParking();
+    expect(store.getState().parking).toBeNull();
+  });
+});
+
+describe("lockers", () => {
+  it("adds lockers newest first, each with an id and time", () => {
+    store.getState().addLocker({ ...RIDE_LOCKER, type: "all-day", rideId: null, label: "All-day", number: "1047", freeUntil: null });
+    const rideLockerId = store.getState().addLocker(RIDE_LOCKER);
+
+    const lockers = store.getState().lockers;
+
+    expect(lockers.map((locker) => locker.number)).toEqual(["218", "1047"]);
+    expect(lockers[0].id).toBe(rideLockerId);
+    expect(Number.isNaN(Date.parse(lockers[0].savedAt))).toBe(false);
+  });
+
+  it("gives every locker a different id", () => {
+    const lockerIds = Array.from({ length: 50 }, () => store.getState().addLocker(RIDE_LOCKER));
+
+    expect(new Set(lockerIds).size).toBe(50);
+  });
+
+  it("updates and removes a locker", () => {
+    const lockerId = store.getState().addLocker(RIDE_LOCKER);
+
+    store.getState().updateLocker(lockerId, { number: "219" });
+    expect(store.getState().lockers[0].number).toBe("219");
+
+    store.getState().removeLocker(lockerId);
+    expect(store.getState().lockers).toEqual([]);
+  });
+});
+
+describe("meet-up spots", () => {
+  it("keeps a separate spot for each park", () => {
+    store.getState().setMeetingSpot("IOA", "The lighthouse by the entrance");
+
+    expect(store.getState().meetingSpots).toEqual({ IOA: "The lighthouse by the entrance", USF: "" });
+
+    store.getState().setMeetingSpot("USF", "The globe");
+    expect(store.getState().meetingSpots.USF).toBe("The globe");
+  });
+});
+
+describe("upgrading old saved data", () => {
+  it("drops version 1's unused savedSpots and fills in the new fields", async () => {
+    const versionOneSave = {
+      state: { selectedPark: "USF", party: store.getState().party, savedSpots: [] },
+      version: 1,
+    };
+    memory.storage.setItem("parkday-store", JSON.stringify(versionOneSave));
+
+    const reopenedStore = createParkDayStore(memory.storage);
+    await reopenedStore.persist.rehydrate();
+    const state = reopenedStore.getState() as unknown as Record<string, unknown>;
+
+    expect(state.savedSpots).toBeUndefined();
+    expect(state.selectedPark).toBe("USF");
+    expect(state.parking).toBeNull();
+    expect(state.lockers).toEqual([]);
+    expect(state.meetingSpots).toEqual({ IOA: "", USF: "" });
   });
 });
 
@@ -210,9 +290,9 @@ describe("saving and loading", () => {
     const savedText = memory.savedValues.get("parkday-store");
     const saved = JSON.parse(savedText ?? "{}");
 
-    expect(saved.version).toBe(1);
+    expect(saved.version).toBe(2);
     expect(Object.keys(saved.state).sort()).toEqual(
-      ["checklist", "completedRides", "hasUnseenQuestProgress", "party", "savedSpots", "selectedPark"],
+      ["checklist", "completedRides", "hasUnseenQuestProgress", "lockers", "meetingSpots", "parking", "party", "selectedPark"],
     );
     expect(saved.state.completedRides).toHaveProperty("velocicoaster");
   });
@@ -222,12 +302,14 @@ describe("saving and loading", () => {
     store.getState().updatePartyMember("child-1", { heightInches: 49 });
     store.getState().toggleChecklistItem("tickets");
     store.getState().completeRide("velocicoaster");
-    store.getState().saveSpot({ kind: "parking", label: "Parking", details: "Row 412", park: null });
+    store.getState().saveParking(NORTH_GARAGE);
+    store.getState().addLocker(RIDE_LOCKER);
+    store.getState().setMeetingSpot("IOA", "The lighthouse");
 
     // Same storage, new store: like closing and reopening the app.
     const reopenedStore = createParkDayStore(memory.storage);
 
-    expect(reopenedStore.getState().savedSpots).toEqual([]); // nothing loaded until rehydrate()
+    expect(reopenedStore.getState().parking).toBeNull(); // nothing loaded until rehydrate()
 
     await reopenedStore.persist.rehydrate();
     const state = reopenedStore.getState();
@@ -236,7 +318,9 @@ describe("saving and loading", () => {
     expect(state.party[2].heightInches).toBe(49);
     expect(state.checklist.find((item) => item.id === "tickets")?.done).toBe(true);
     expect(state.completedRides).toHaveProperty("velocicoaster");
-    expect(state.savedSpots[0].details).toBe("Row 412");
+    expect(state.parking?.row).toBe("12");
+    expect(state.lockers[0].number).toBe("218");
+    expect(state.meetingSpots.IOA).toBe("The lighthouse");
     expect(typeof state.completeRide).toBe("function"); // actions still work after loading
   });
 });
