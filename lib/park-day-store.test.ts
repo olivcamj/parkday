@@ -263,7 +263,68 @@ describe("meet-up spots", () => {
   });
 });
 
+describe("side quests", () => {
+  it("finds a side quest once, keeping the first time, and shows the Quest dot", () => {
+    store.getState().findSideQuest("grinch");
+    const firstTime = store.getState().foundSideQuests.grinch;
+
+    store.getState().findSideQuest("grinch");
+
+    expect(store.getState().foundSideQuests.grinch).toBe(firstTime);
+    expect(store.getState().hasUnseenQuestProgress).toBe(true);
+  });
+
+  it("undoes a find, and resetQuest clears rides and finds", () => {
+    store.getState().findSideQuest("grinch");
+    store.getState().findSideQuest("blue");
+    store.getState().undoSideQuest("grinch");
+
+    expect(Object.keys(store.getState().foundSideQuests)).toEqual(["blue"]);
+
+    store.getState().completeRide("kong");
+    store.getState().resetQuest();
+
+    expect(store.getState().completedRides).toEqual({});
+    expect(store.getState().foundSideQuests).toEqual({});
+  });
+});
+
+describe("comic panels", () => {
+  it("adds panels newest first and keeps only the newest 6", () => {
+    for (let panelNumber = 1; panelNumber <= 8; panelNumber++) {
+      store.getState().addComicPanel(`data:image/jpeg;base64,panel-${panelNumber}`);
+    }
+
+    const panels = store.getState().comicPanels;
+
+    expect(panels).toHaveLength(6);
+    expect(panels[0].image).toContain("panel-8");
+    expect(panels[5].image).toContain("panel-3");
+  });
+
+  it("removes a panel", () => {
+    const panelId = store.getState().addComicPanel("data:image/jpeg;base64,one");
+
+    store.getState().removeComicPanel(panelId);
+
+    expect(store.getState().comicPanels).toEqual([]);
+  });
+});
+
 describe("upgrading old saved data", () => {
+  it("fills in side quests and comic panels for version 2 data", async () => {
+    const versionTwoSave = { state: { selectedPark: "USF", completedRides: { kong: "2026-12-19T14:00:00.000Z" } }, version: 2 };
+    memory.storage.setItem("parkday-store", JSON.stringify(versionTwoSave));
+
+    const reopenedStore = createParkDayStore(memory.storage);
+    await reopenedStore.persist.rehydrate();
+    const state = reopenedStore.getState();
+
+    expect(state.completedRides).toHaveProperty("kong");
+    expect(state.foundSideQuests).toEqual({});
+    expect(state.comicPanels).toEqual([]);
+  });
+
   it("drops version 1's unused savedSpots and fills in the new fields", async () => {
     const versionOneSave = {
       state: { selectedPark: "USF", party: store.getState().party, savedSpots: [] },
@@ -290,10 +351,19 @@ describe("saving and loading", () => {
     const savedText = memory.savedValues.get("parkday-store");
     const saved = JSON.parse(savedText ?? "{}");
 
-    expect(saved.version).toBe(2);
-    expect(Object.keys(saved.state).sort()).toEqual(
-      ["checklist", "completedRides", "hasUnseenQuestProgress", "lockers", "meetingSpots", "parking", "party", "selectedPark"],
-    );
+    expect(saved.version).toBe(3);
+    expect(Object.keys(saved.state).sort()).toEqual([
+      "checklist",
+      "comicPanels",
+      "completedRides",
+      "foundSideQuests",
+      "hasUnseenQuestProgress",
+      "lockers",
+      "meetingSpots",
+      "parking",
+      "party",
+      "selectedPark",
+    ]);
     expect(saved.state.completedRides).toHaveProperty("velocicoaster");
   });
 

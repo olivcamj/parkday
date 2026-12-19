@@ -18,11 +18,11 @@ export function Attribution({ asOf }: { asOf?: string }) {
 }
 
 /** Bottom section: attribution + tab bar. Rendered once in the root layout. */
-export function Footer({ asOf, badgeOnQuest }: { asOf?: string; badgeOnQuest?: boolean }) {
+export function Footer({ asOf }: { asOf?: string }) {
   return (
     <footer className="shrink-0">
       <Attribution asOf={asOf} />
-      <TabBar badgeOnQuest={badgeOnQuest} />
+      <TabBar />
     </footer>
   );
 }

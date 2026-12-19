@@ -49,16 +49,28 @@ export interface Locker {
 
 export type NewLocker = Omit<Locker, "id" | "savedAt">;
 
+// One finished photo booth panel for today's comic.
+export interface ComicPanel {
+  id: string;
+  image: string;   // the finished panel as a small JPEG data URL
+  savedAt: string; // ISO 8601 time it was added
+}
+
+// Photos are big, so only the newest few are kept on the phone.
+export const MAX_COMIC_PANELS = 6;
+
 // The saved data (everything below gets written to localStorage).
 export interface ParkDayData {
   selectedPark: ParkCode;                 // the park the Now and Rides screens show (park toggle)
   party: PartyMember[];
   checklist: ChecklistItem[];
   completedRides: Record<string, string>; // ride id from universal-rides.json -> ISO time it was completed
+  foundSideQuests: Record<string, string>; // side quest id from lib/quest.ts -> ISO time it was found
   hasUnseenQuestProgress: boolean;        // shows the dot on the Quest tab until the Quest screen is opened
   parking: ParkingSpot | null;
   lockers: Locker[];                      // newest first
   meetingSpots: Record<ParkCode, string>; // where to meet if the group gets split up, per park; "" = not picked
+  comicPanels: ComicPanel[];              // photo booth panels, newest first, at most MAX_COMIC_PANELS
 }
 
 export interface ParkDayActions {
@@ -79,6 +91,8 @@ export interface ParkDayActions {
   // Quest
   completeRide: (rideId: string) => void;
   undoCompletedRide: (rideId: string) => void;
+  findSideQuest: (sideQuestId: string) => void;
+  undoSideQuest: (sideQuestId: string) => void;
   markQuestSeen: () => void;
   resetQuest: () => void;
 
@@ -94,6 +108,10 @@ export interface ParkDayActions {
 
   // Meet-up spots
   setMeetingSpot: (park: ParkCode, place: string) => void;
+
+  // Photo booth
+  addComicPanel: (image: string) => string;
+  removeComicPanel: (panelId: string) => void;
 }
 
 export type ParkDayState = ParkDayData & ParkDayActions;
@@ -121,10 +139,12 @@ export function createDefaultData(): ParkDayData {
     party: DEFAULT_PARTY.map((member) => ({ ...member })),
     checklist: DEFAULT_CHECKLIST.map((item) => ({ ...item })),
     completedRides: {},
+    foundSideQuests: {},
     hasUnseenQuestProgress: false,
     parking: null,
     lockers: [],
     meetingSpots: { IOA: "", USF: "" },
+    comicPanels: [],
   };
 }
 
@@ -142,7 +162,8 @@ const STORAGE_KEY = "parkday-store";
 
 // Bump this when the shape of ParkDayData changes, and add a migrate step to persist() below.
 // 1 -> 2: savedSpots (never used by any screen) became parking, lockers and meetingSpots.
-const STORAGE_VERSION = 2;
+// 2 -> 3: added foundSideQuests and comicPanels (filled in with their starting values below).
+const STORAGE_VERSION = 3;
 
 /** Upgrades data saved by an older version of the app to the current shape. */
 export function migrateSavedData(savedState: unknown, savedVersion: number): ParkDayData {
@@ -241,12 +262,32 @@ export function createParkDayStore(storage?: StateStorage) {
           });
         },
 
+        findSideQuest: (sideQuestId) => {
+          set((state) => {
+            if (state.foundSideQuests[sideQuestId]) return {};
+
+            return {
+              foundSideQuests: { ...state.foundSideQuests, [sideQuestId]: new Date().toISOString() },
+              hasUnseenQuestProgress: true,
+            };
+          });
+        },
+
+        undoSideQuest: (sideQuestId) => {
+          set((state) => {
+            const remainingFinds = { ...state.foundSideQuests };
+            delete remainingFinds[sideQuestId];
+
+            return { foundSideQuests: remainingFinds };
+          });
+        },
+
         markQuestSeen: () => {
           set({ hasUnseenQuestProgress: false });
         },
 
         resetQuest: () => {
-          set({ completedRides: {}, hasUnseenQuestProgress: false });
+          set({ completedRides: {}, foundSideQuests: {}, hasUnseenQuestProgress: false });
         },
 
         // ----- Parking -----
@@ -293,6 +334,20 @@ export function createParkDayStore(storage?: StateStorage) {
         setMeetingSpot: (park, place) => {
           set((state) => ({ meetingSpots: { ...state.meetingSpots, [park]: place } }));
         },
+
+        // ----- Photo booth -----
+        addComicPanel: (image) => {
+          const panelId = createId();
+          const newPanel: ComicPanel = { id: panelId, image, savedAt: new Date().toISOString() };
+
+          set((state) => ({ comicPanels: [newPanel, ...state.comicPanels].slice(0, MAX_COMIC_PANELS) }));
+
+          return panelId;
+        },
+
+        removeComicPanel: (panelId) => {
+          set((state) => ({ comicPanels: state.comicPanels.filter((panel) => panel.id !== panelId) }));
+        },
       }),
       {
         name: STORAGE_KEY,
@@ -306,10 +361,12 @@ export function createParkDayStore(storage?: StateStorage) {
           party: state.party,
           checklist: state.checklist,
           completedRides: state.completedRides,
+          foundSideQuests: state.foundSideQuests,
           hasUnseenQuestProgress: state.hasUnseenQuestProgress,
           parking: state.parking,
           lockers: state.lockers,
           meetingSpots: state.meetingSpots,
+          comicPanels: state.comicPanels,
         }),
 
         // Don't read localStorage while the page is first drawn. The server has no localStorage, so the

@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/cn";
+import { useParkDay, useParkDayLoaded } from "@/lib/park-day-store";
 
 type Tab = { href: string; label: string; icon: string; activeClass: string; filledIcon?: boolean };
 
@@ -19,8 +20,13 @@ function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
 }
 
-export function TabBar({ badgeOnQuest = false }: { badgeOnQuest?: boolean }) {
+export function TabBar() {
   const pathname = usePathname();
+  const hasLoadedStore = useParkDayLoaded();
+  const hasUnseenQuestProgress = useParkDay((state) => state.hasUnseenQuestProgress);
+
+  // The dot shows new Ride Quest progress (a ride or side quest marked done) until the Quest screen is opened.
+  const badgeOnQuest = hasLoadedStore && hasUnseenQuestProgress;
   return (
     <nav aria-label="Main" className="grid grid-cols-4 border-t-[3px] border-ink bg-white px-2 pt-2 pb-[max(14px,env(safe-area-inset-bottom))]">
       {TABS.map((t) => {
@@ -47,7 +53,7 @@ export function TabBar({ badgeOnQuest = false }: { badgeOnQuest?: boolean }) {
             </svg>
             {t.label}
             {t.href === "/quest" && badgeOnQuest && (
-              <span className="absolute right-[28%] top-0.5 h-3 w-3 rounded-full bg-coral ink-border" aria-label="New badge" />
+              <span className="absolute right-[28%] top-0.5 h-3 w-3 rounded-full bg-coral ink-border" aria-label="New quest progress" />
             )}
           </Link>
         );
