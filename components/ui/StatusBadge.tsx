@@ -1,7 +1,8 @@
 import { cn } from "@/lib/cn";
+import type { FitStatus } from "@/lib/ride-fit";
 
-/** Matches groupFit()/canRide() results in lib/. Every badge has words, never color alone. */
-export type Status = "together" | "split" | "swap" | "check" | "short" | "ask";
+/** Matches groupFit() results in lib/ride-fit.ts. Every badge has words, never color alone. */
+export type Status = FitStatus;
 
 const config: Record<Status, { label: string; className: string; icon: string }> = {
   together: { label: "All 3 together", className: "text-together bg-together-bg", icon: "M5 12l5 5 9-10" },
