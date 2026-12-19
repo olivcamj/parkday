@@ -1,7 +1,6 @@
 "use client";
 
 import rideData from "@/data/snapshots/universal-rides.json";
-import { Attribution } from "@/components/layout/Footer";
 import { CometSpinner } from "@/components/comet/CometSpinner";
 import { Card } from "@/components/ui/Card";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -84,9 +83,10 @@ export function GoNowList() {
         </p>
       )}
 
-      <div className="flex items-center justify-center gap-2">
+      {/* The data credits are in the footer on every screen; this just says how fresh the waits are. */}
+      <div className="flex items-center justify-center gap-2 text-xs font-bold text-slate">
         {isLoading && <CometSpinner size="sm" label="Refreshing wait times" />}
-        <Attribution asOf={updatedAt} />
+        {updatedAt && <span>Waits as of {updatedAt}</span>}
       </div>
     </>
   );
