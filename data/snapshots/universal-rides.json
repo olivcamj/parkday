@@ -9,7 +9,8 @@
     },
     "trioTogether": "true = 3 riders can normally share one row or vehicle; false = the group will be split (e.g. 2 + 1)",
     "companionUnderIn": "riders under this height need a Supervising Companion (14+) riding with them",
-    "queueTimesRideId": "fill from https://queue-times.com/parks.json then /parks/{id}/queue_times.json",
+    "queueTimesRideId": "Queue-Times ride id from /parks/{id}/queue_times.json (IOA = 64, USF = 65). A ride in both parks has one id per park, e.g. { \"IOA\": 6015, \"USF\": 6016 }",
+    "averageWaitMinutes": "All-time average posted wait in minutes, copied by hand from the Queue-Times.com park statistics pages (/parks/64/stats, /parks/65/stats) on 2026-12-18. One number per ride across every season and time of day, so it's rough. A ride in both parks has one per park.",
     "closures": "Fast & Furious Supercharged (closed Aug 2026) and Hollywood Rip Ride Rockit (closed Aug 2025) are excluded. Harry Potter and the Forbidden Journey is scheduled closed Feb 8-19, 2027.",
     "locker": "free-while-riding: free small locker for roughly the posted wait + ride time, charged after; paid: water-ride lockers, small fee; null: no required locker known. All-day rental lockers are at each park entrance (IOA: inside the gate, far left by stroller rental).",
     "childSwap": "Every height-restricted ride offers Child Swap: tell the attendant BEFORE entering the line; the party waits together, one adult rides, then swaps with the adult who stayed with the child.",
@@ -55,7 +56,8 @@
       "seatingConfidence": "likely",
       "thrill": 2,
       "wet": false,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 5984,
+      "averageWaitMinutes": 38,
       "locker": null,
       "childSwap": true
     },
@@ -71,7 +73,8 @@
       "seatingConfidence": "likely",
       "thrill": 1,
       "wet": false,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 12107,
+      "averageWaitMinutes": 12,
       "locker": null,
       "childSwap": false
     },
@@ -87,7 +90,8 @@
       "seatingConfidence": "likely",
       "thrill": 2,
       "wet": false,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 6018,
+      "averageWaitMinutes": 15,
       "locker": null,
       "childSwap": true
     },
@@ -103,7 +107,8 @@
       "seatingConfidence": "sourced",
       "thrill": 4,
       "wet": false,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 6000,
+      "averageWaitMinutes": 31,
       "locker": "free-while-riding",
       "childSwap": true
     },
@@ -119,7 +124,8 @@
       "seatingConfidence": "likely",
       "thrill": 3,
       "wet": false,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 6014,
+      "averageWaitMinutes": 45,
       "locker": "free-while-riding",
       "childSwap": true
     },
@@ -135,7 +141,8 @@
       "seatingConfidence": "likely",
       "thrill": 1,
       "wet": false,
-      "queueTimesRideId": null,
+      "queueTimesRideId": {"IOA": 6015, "USF": 6016},
+      "averageWaitMinutes": { "IOA": 22, "USF": 32 },
       "locker": null,
       "childSwap": false
     },
@@ -151,7 +158,8 @@
       "seatingConfidence": "likely",
       "thrill": 2,
       "wet": false,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 5996,
+      "averageWaitMinutes": 21,
       "locker": "free-while-riding",
       "childSwap": true
     },
@@ -167,7 +175,8 @@
       "seatingConfidence": "likely",
       "thrill": 3,
       "wet": false,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 6005,
+      "averageWaitMinutes": 25,
       "locker": null,
       "childSwap": true
     },
@@ -183,7 +192,8 @@
       "seatingConfidence": "unverified",
       "thrill": 1,
       "wet": false,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 5995,
+      "averageWaitMinutes": 16,
       "locker": null,
       "childSwap": false
     },
@@ -199,7 +209,8 @@
       "seatingConfidence": "likely",
       "thrill": 1,
       "wet": false,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 5990,
+      "averageWaitMinutes": 24,
       "locker": null,
       "childSwap": true
     },
@@ -215,7 +226,8 @@
       "seatingConfidence": "likely",
       "thrill": 3,
       "wet": false,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 6006,
+      "averageWaitMinutes": 28,
       "locker": null,
       "childSwap": true
     },
@@ -231,7 +243,8 @@
       "seatingConfidence": "likely",
       "thrill": 2,
       "wet": false,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 13605,
+      "averageWaitMinutes": 18,
       "locker": null,
       "childSwap": true
     },
@@ -247,7 +260,8 @@
       "seatingConfidence": "likely",
       "thrill": 2,
       "wet": false,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 5985,
+      "averageWaitMinutes": 29,
       "locker": null,
       "childSwap": true
     },
@@ -263,7 +277,8 @@
       "seatingConfidence": "likely",
       "thrill": 5,
       "wet": false,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 6004,
+      "averageWaitMinutes": 32,
       "locker": "free-while-riding",
       "childSwap": true
     },
@@ -279,7 +294,8 @@
       "seatingConfidence": "likely",
       "thrill": 4,
       "wet": false,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 5988,
+      "averageWaitMinutes": 15,
       "locker": null,
       "childSwap": true
     },
@@ -295,7 +311,8 @@
       "seatingConfidence": "likely",
       "thrill": 2,
       "wet": true,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 5998,
+      "averageWaitMinutes": 13,
       "locker": null,
       "childSwap": true
     },
@@ -311,7 +328,8 @@
       "seatingConfidence": "sourced",
       "thrill": 3,
       "wet": true,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 5989,
+      "averageWaitMinutes": 27,
       "locker": "paid",
       "childSwap": true
     },
@@ -328,7 +346,8 @@
       "thrill": 3,
       "wet": false,
       "note": "Reopened Sept 18, 2026 without its Kong animatronic finale",
-      "queueTimesRideId": null,
+      "queueTimesRideId": 6017,
+      "averageWaitMinutes": 35,
       "locker": null,
       "childSwap": true
     },
@@ -345,7 +364,8 @@
       "thrill": 3,
       "wet": true,
       "note": "Closed since Jan 5, 2026; Universal's calendar lists it closed through Dec 16, 2026. Confirm in the app the morning of Dec 19",
-      "queueTimesRideId": null,
+      "queueTimesRideId": 5994,
+      "averageWaitMinutes": 22,
       "locker": "paid",
       "childSwap": true
     },
@@ -361,7 +381,8 @@
       "seatingConfidence": "likely",
       "thrill": 5,
       "wet": false,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 8721,
+      "averageWaitMinutes": 56,
       "locker": "free-while-riding",
       "childSwap": true
     },
@@ -378,7 +399,8 @@
       "seatingConfidence": "sourced",
       "thrill": 1,
       "wet": false,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 5999,
+      "averageWaitMinutes": 32,
       "locker": null,
       "childSwap": true
     },
@@ -394,7 +416,8 @@
       "seatingConfidence": "likely",
       "thrill": 4,
       "wet": false,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 5992,
+      "averageWaitMinutes": 32,
       "locker": "free-while-riding",
       "childSwap": true
     },
@@ -410,7 +433,8 @@
       "seatingConfidence": "likely",
       "thrill": 2,
       "wet": false,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 5991,
+      "averageWaitMinutes": 34,
       "locker": null,
       "childSwap": true
     },
@@ -426,7 +450,8 @@
       "seatingConfidence": "likely",
       "thrill": 4,
       "wet": false,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 6682,
+      "averageWaitMinutes": 94,
       "locker": "free-while-riding",
       "childSwap": true
     },
@@ -442,7 +467,8 @@
       "seatingConfidence": "unverified",
       "thrill": 1,
       "wet": false,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 5987,
+      "averageWaitMinutes": 9,
       "locker": null,
       "childSwap": true
     },
@@ -458,7 +484,8 @@
       "seatingConfidence": "unverified",
       "thrill": 1,
       "wet": false,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 6001,
+      "averageWaitMinutes": 20,
       "locker": null,
       "childSwap": true
     },
@@ -474,7 +501,8 @@
       "seatingConfidence": "unverified",
       "thrill": 1,
       "wet": true,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 5997,
+      "averageWaitMinutes": 13,
       "locker": null,
       "childSwap": false
     },
@@ -490,7 +518,8 @@
       "seatingConfidence": "likely",
       "thrill": 1,
       "wet": false,
-      "queueTimesRideId": null,
+      "queueTimesRideId": 5986,
+      "averageWaitMinutes": 6,
       "locker": null,
       "childSwap": false
     }
