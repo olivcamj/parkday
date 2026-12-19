@@ -1,7 +1,7 @@
 "use client";
 
 import rideData from "@/data/snapshots/universal-rides.json";
-import { CometSpinner } from "@/components/comet/CometSpinner";
+import { RefreshingCard } from "@/components/comet/RefreshingCard";
 import { Card } from "@/components/ui/Card";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { pickGoNowRides } from "@/lib/go-now";
@@ -38,10 +38,7 @@ export function GoNowList() {
     }
 
     return (
-      <div className="flex items-center gap-3 py-2 text-[15px] font-bold text-slate">
-        <CometSpinner size="sm" label="Getting wait times" />
-        Getting wait times…
-      </div>
+      <RefreshingCard title="GETTING WAIT TIMES!" />
     );
   }
 
@@ -84,10 +81,11 @@ export function GoNowList() {
       )}
 
       {/* The data credits are in the footer on every screen; this just says how fresh the waits are. */}
-      <div className="flex items-center justify-center gap-2 text-xs font-bold text-slate">
-        {isLoading && <CometSpinner size="sm" label="Refreshing wait times" />}
-        {updatedAt && <span>Waits as of {updatedAt}</span>}
-      </div>
+      {isLoading ? (
+        <RefreshingCard lastUpdate={updatedAt} />
+      ) : (
+        updatedAt && <p className="m-0 text-center text-xs font-bold text-slate">Waits as of {updatedAt}</p>
+      )}
     </>
   );
 }
