@@ -14,7 +14,8 @@
     "closures": "Fast & Furious Supercharged (closed Aug 2026) and Hollywood Rip Ride Rockit (closed Aug 2025) are excluded. Harry Potter and the Forbidden Journey is scheduled closed Feb 8-19, 2027.",
     "locker": "free-while-riding: free small locker for roughly the posted wait + ride time, charged after; paid: water-ride lockers, small fee; null: no required locker known. All-day rental lockers are at each park entrance (IOA: inside the gate, far left by stroller rental).",
     "childSwap": "Every height-restricted ride offers Child Swap: tell the attendant BEFORE entering the line; the party waits together, one adult rides, then swaps with the adult who stayed with the child.",
-    "landsGraph": "Adjacent areas with ESTIMATED walking minutes between their centers. Rough guesses for proximity tags; refine with the official park map."
+    "landsGraph": "Adjacent areas with ESTIMATED walking minutes between their centers. Rough guesses for proximity tags; refine with the official park map.",
+    "shortName": "Short display name for small cards, Comet picks and Ride Quest"
   },
   "events": [
     {
@@ -47,6 +48,7 @@
     {
       "id": "minion-mayhem",
       "name": "Despicable Me Minion Mayhem",
+      "shortName": "Minion Mayhem",
       "park": "USF",
       "land": "Minion Land",
       "minHeightIn": 40,
@@ -64,6 +66,7 @@
     {
       "id": "villain-con",
       "name": "Illumination's Villain-Con Minion Blast",
+      "shortName": "Villain-Con",
       "park": "USF",
       "land": "Minion Land",
       "minHeightIn": null,
@@ -81,6 +84,7 @@
     {
       "id": "race-through-ny",
       "name": "Race Through New York Starring Jimmy Fallon",
+      "shortName": "Race Through New York",
       "park": "USF",
       "land": "New York",
       "minHeightIn": 40,
@@ -98,6 +102,7 @@
     {
       "id": "mummy",
       "name": "Revenge of the Mummy",
+      "shortName": "Revenge of the Mummy",
       "park": "USF",
       "land": "New York",
       "minHeightIn": 48,
@@ -115,6 +120,7 @@
     {
       "id": "gringotts",
       "name": "Harry Potter and the Escape from Gringotts",
+      "shortName": "Escape from Gringotts",
       "park": "USF",
       "land": "Diagon Alley",
       "minHeightIn": 42,
@@ -132,6 +138,7 @@
     {
       "id": "hogwarts-express",
       "name": "Hogwarts Express (both stations)",
+      "shortName": "Hogwarts Express",
       "park": "BOTH",
       "land": "Diagon Alley / Hogsmeade",
       "minHeightIn": null,
@@ -141,14 +148,21 @@
       "seatingConfidence": "likely",
       "thrill": 1,
       "wet": false,
-      "queueTimesRideId": {"IOA": 6015, "USF": 6016},
-      "averageWaitMinutes": { "IOA": 22, "USF": 32 },
+      "queueTimesRideId": {
+        "IOA": 6015,
+        "USF": 6016
+      },
+      "averageWaitMinutes": {
+        "IOA": 22,
+        "USF": 32
+      },
       "locker": null,
       "childSwap": false
     },
     {
       "id": "mib",
       "name": "MEN IN BLACK Alien Attack",
+      "shortName": "Men in Black",
       "park": "USF",
       "land": "World Expo",
       "minHeightIn": 42,
@@ -166,6 +180,7 @@
     {
       "id": "simpsons",
       "name": "The Simpsons Ride",
+      "shortName": "The Simpsons Ride",
       "park": "USF",
       "land": "Springfield",
       "minHeightIn": 40,
@@ -183,6 +198,7 @@
     {
       "id": "kang-kodos",
       "name": "Kang & Kodos' Twirl 'n' Hurl",
+      "shortName": "Twirl n Hurl",
       "park": "USF",
       "land": "Springfield",
       "minHeightIn": null,
@@ -200,6 +216,7 @@
     {
       "id": "et",
       "name": "E.T. Adventure",
+      "shortName": "E.T. Adventure",
       "park": "USF",
       "land": "Woody Woodpecker's KidZone area",
       "minHeightIn": 34,
@@ -217,6 +234,7 @@
     {
       "id": "transformers",
       "name": "TRANSFORMERS: The Ride-3D",
+      "shortName": "Transformers",
       "park": "USF",
       "land": "Production Central",
       "minHeightIn": 40,
@@ -234,6 +252,7 @@
     {
       "id": "trolls",
       "name": "Trolls Trollercoaster",
+      "shortName": "Trollercoaster",
       "park": "USF",
       "land": "DreamWorks Land",
       "minHeightIn": 36,
@@ -251,6 +270,7 @@
     {
       "id": "spider-man",
       "name": "The Amazing Adventures of Spider-Man",
+      "shortName": "Spider-Man",
       "park": "IOA",
       "land": "Marvel Super Hero Island",
       "minHeightIn": 40,
@@ -268,6 +288,7 @@
     {
       "id": "hulk",
       "name": "The Incredible Hulk Coaster",
+      "shortName": "Hulk Coaster",
       "park": "IOA",
       "land": "Marvel Super Hero Island",
       "minHeightIn": 54,
@@ -285,6 +306,7 @@
     {
       "id": "doom",
       "name": "Doctor Doom's Fearfall",
+      "shortName": "Doctor Doom’s Fearfall",
       "park": "IOA",
       "land": "Marvel Super Hero Island",
       "minHeightIn": 52,
@@ -302,6 +324,7 @@
     {
       "id": "popeye",
       "name": "Popeye & Bluto's Bilge-Rat Barges",
+      "shortName": "Popeye Barges",
       "park": "IOA",
       "land": "Toon Lagoon",
       "minHeightIn": 42,
@@ -319,6 +342,7 @@
     {
       "id": "dudley",
       "name": "Dudley Do-Right's Ripsaw Falls",
+      "shortName": "Ripsaw Falls",
       "park": "IOA",
       "land": "Toon Lagoon",
       "minHeightIn": 44,
@@ -336,6 +360,7 @@
     {
       "id": "kong",
       "name": "Skull Island: Reign of Kong",
+      "shortName": "Reign of Kong",
       "park": "IOA",
       "land": "Skull Island",
       "minHeightIn": 36,
@@ -354,6 +379,7 @@
     {
       "id": "jp-river",
       "name": "Jurassic Park River Adventure",
+      "shortName": "River Adventure",
       "park": "IOA",
       "land": "Jurassic Park",
       "minHeightIn": 42,
@@ -372,6 +398,7 @@
     {
       "id": "velocicoaster",
       "name": "Jurassic World VelociCoaster",
+      "shortName": "VelociCoaster",
       "park": "IOA",
       "land": "Jurassic Park",
       "minHeightIn": 51,
@@ -389,6 +416,7 @@
     {
       "id": "pteranodon",
       "name": "Pteranodon Flyers",
+      "shortName": "Pteranodon Flyers",
       "park": "IOA",
       "land": "Jurassic Park",
       "minHeightIn": 36,
@@ -407,6 +435,7 @@
     {
       "id": "forbidden-journey",
       "name": "Harry Potter and the Forbidden Journey",
+      "shortName": "Forbidden Journey",
       "park": "IOA",
       "land": "Hogsmeade",
       "minHeightIn": 48,
@@ -424,6 +453,7 @@
     {
       "id": "hippogriff",
       "name": "Flight of the Hippogriff",
+      "shortName": "Flight of the Hippogriff",
       "park": "IOA",
       "land": "Hogsmeade",
       "minHeightIn": 36,
@@ -441,6 +471,7 @@
     {
       "id": "hagrid",
       "name": "Hagrid's Magical Creatures Motorbike Adventure",
+      "shortName": "Hagrid’s Motorbike",
       "park": "IOA",
       "land": "Hogsmeade",
       "minHeightIn": 48,
@@ -458,6 +489,7 @@
     {
       "id": "cat-in-hat",
       "name": "The Cat in the Hat",
+      "shortName": "The Cat in the Hat",
       "park": "IOA",
       "land": "Seuss Landing",
       "minHeightIn": 36,
@@ -475,6 +507,7 @@
     {
       "id": "seuss-trolley",
       "name": "The High in the Sky Seuss Trolley Train Ride!",
+      "shortName": "Seuss Trolley",
       "park": "IOA",
       "land": "Seuss Landing",
       "minHeightIn": 36,
@@ -492,6 +525,7 @@
     {
       "id": "one-fish",
       "name": "One Fish, Two Fish, Red Fish, Blue Fish",
+      "shortName": "One Fish, Two Fish",
       "park": "IOA",
       "land": "Seuss Landing",
       "minHeightIn": null,
@@ -509,6 +543,7 @@
     {
       "id": "caro-seuss-el",
       "name": "Caro-Seuss-el",
+      "shortName": "Caro-Seuss-el",
       "park": "IOA",
       "land": "Seuss Landing",
       "minHeightIn": null,
