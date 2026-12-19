@@ -135,6 +135,58 @@ export function toParkEvents(
   });
 }
 
+export interface UpcomingShow {
+  event: ParkEvent;
+  nextStart: string;      // ISO 8601 start time of the next showing
+  minutesUntil: number;   // negative = started a few minutes ago (within the grace window)
+}
+
+// The calendar day in park time, e.g. "2026-12-19", so "today" never means UTC's today.
+function parkDay(date: Date): string {
+  return new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/New_York",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  }).format(date);
+}
+
+/**
+ * Today's next showings, soonest first: one entry per show, using its next start time from `now`.
+ * Worked out from the start times (not the saved minutesFromNow), so an older offline copy still gives the right minutes.
+ * Shows from another day (a copy saved yesterday) are left out.
+ */
+export function upcomingShowsToday(
+  events: ParkEvent[],
+  now: Date,
+  limit = 3,
+  graceMinutes = 5,
+): UpcomingShow[] {
+  const today = parkDay(now);
+  const nowTimestamp = now.getTime();
+  const upcomingShows: UpcomingShow[] = [];
+
+  for (const event of events) {
+    const nextStart = event.allTimesToday.find((startTime) => {
+      const startDate = new Date(startTime);
+
+      return parkDay(startDate) === today && startDate.getTime() >= nowTimestamp - graceMinutes * MILLISECONDS_PER_MINUTE;
+    });
+
+    if (!nextStart) continue;
+
+    upcomingShows.push({
+      event,
+      nextStart,
+      minutesUntil: Math.round((Date.parse(nextStart) - nowTimestamp) / MILLISECONDS_PER_MINUTE),
+    });
+  }
+
+  return upcomingShows
+    .sort((first, second) => first.minutesUntil - second.minutesUntil || first.event.name.localeCompare(second.event.name))
+    .slice(0, limit);
+}
+
 /** "4:30 PM" in park time, whatever the phone's time zone. */
 export function formatParkTime(isoTime: string): string {
   return new Intl.DateTimeFormat("en-US", {
