@@ -1,5 +1,6 @@
 // "Now" screen: the park clock, the shortest live waits for the selected park, and today's next shows.
 // Live: park toggle (store), clock, "Go now" (/api/waits) and shows (/api/shows).
+import Link from "next/link";
 import {
   Header,
   PageBody,
@@ -32,9 +33,9 @@ export default function NowPage() {
 
           <UpcomingShows />
 
-          <a href="/quest" className={buttonClasses({ variant: "kid", size: "lg", fullWidth: true })}>
+          <Link href="/quest" className={buttonClasses({ variant: "kid", size: "lg", fullWidth: true })}>
             OPEN RIDE QUEST
-          </a>
+          </Link>
         </Section>
       </PageBody>
     </>
