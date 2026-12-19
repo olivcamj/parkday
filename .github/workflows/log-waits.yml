@@ -1,0 +1,67 @@
+# Logs live wait times from Queue-Times.com every 20 minutes during park hours.
+# Snapshots go to their own branch, "wait-snapshots", so main doesn't get a commit (and a redeploy) every 20 minutes.
+# The "Build wait baseline" workflow turns them into data/baseline.json on main once a night.
+
+name: Log wait times
+
+on:
+  schedule:
+    # GitHub uses UTC. 12:00-04:59 UTC is 7 AM to midnight Eastern in winter (8 AM to 1 AM in summer).
+    # The script skips a park when nothing is open, so early or late runs just do nothing.
+    - cron: "*/20 12-23 * * *"
+    - cron: "*/20 0-4 * * *"
+  workflow_dispatch: # adds a "Run workflow" button on the Actions tab, for testing
+
+permissions:
+  contents: write # needed to push to the wait-snapshots branch
+
+# Never run two at once, so two runs can't both push at the same moment.
+concurrency:
+  group: log-waits
+  cancel-in-progress: false
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check out main (for the logging script)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Copy the script out before switching branches
+        run: cp scripts/log-waits.mjs "$RUNNER_TEMP/log-waits.mjs"
+
+      - name: Switch to the wait-snapshots branch (create it on the first run)
+        run: |
+          if git ls-remote --exit-code --heads origin wait-snapshots > /dev/null; then
+            git fetch origin wait-snapshots
+            git switch wait-snapshots
+          else
+            # A branch with no history from main: it only ever holds data/snapshots/*.jsonl
+            git switch --orphan wait-snapshots
+          fi
+
+      - name: Log wait times
+        run: node "$RUNNER_TEMP/log-waits.mjs"
+
+      - name: Save new snapshots
+        run: |
+          git add data/snapshots/*.jsonl 2> /dev/null || true
+
+          if git diff --cached --quiet; then
+            echo "Parks closed, nothing new to save."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Log wait times $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push origin wait-snapshots

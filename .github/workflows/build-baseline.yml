@@ -1,0 +1,61 @@
+# Once a night, turns the logged snapshots on the "wait-snapshots" branch into data/baseline.json on main:
+# the typical (median) wait for each ride at each park hour. /api/waits uses it for "Usually X".
+# One commit a night at most, so at most one redeploy a day.
+
+name: Build wait baseline
+
+on:
+  schedule:
+    - cron: "0 9 * * *" # 09:00 UTC = 4 AM Eastern in winter, 5 AM in summer, after the parks close
+  workflow_dispatch: # adds a "Run workflow" button on the Actions tab
+
+permissions:
+  contents: write # needed to commit data/baseline.json to main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Get the logged snapshots
+        run: |
+          if ! git ls-remote --exit-code --heads origin wait-snapshots > /dev/null; then
+            echo "No wait-snapshots branch yet: the logging workflow hasn't saved anything."
+            exit 0
+          fi
+
+          git fetch --depth 1 origin wait-snapshots
+          # Copy the .jsonl files into data/snapshots without switching branches
+          git archive FETCH_HEAD data/snapshots | tar -x
+
+      - name: Build the baseline
+        run: |
+          if ! ls data/snapshots/*.jsonl > /dev/null 2>&1; then
+            echo "No snapshots yet, keeping the current baseline."
+            exit 0
+          fi
+
+          node scripts/build-baseline.mjs
+
+      - name: Commit data/baseline.json if it changed
+        run: |
+          # builtAt changes every run; only commit when the waits themselves changed.
+          if git diff --quiet -I '"builtAt"' -- data/baseline.json; then
+            echo "Baseline unchanged."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/baseline.json
+          git commit -m "Update wait baseline"
+          git push
