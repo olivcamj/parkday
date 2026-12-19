@@ -37,6 +37,27 @@
   --color-mint: #7fd4c1;
   --color-blush: #ff8fb1;
 
+  /* ---- Wait boxes (Rides screen) ---------------------------------------- */
+  --color-hot: #b3261e;          /* 45+ minute waits */
+  --color-hot-bg: #fde3df;
+  --color-cool: #0b5f5b;         /* shorter waits */
+  --color-cool-bg: #e3f4f2;
+
+  /* ---- Quest ----------------------------------------------------------- */
+  --color-done: #1e8a4c;         /* finished ride number tile, side quest tick box */
+  --color-done-panel: #2d7a4f;   /* found side quest row */
+  --color-done-line: #5cc48a;
+  --color-studio-light: #8c8fd6; /* trail dots not reached yet */
+  --color-locked-bg: #efecf4;    /* badge not earned yet */
+  --color-locked-line: #9a9cb0;
+  --color-locked-text: #6e7186;
+  --color-mist-dim: #9ea2c4;     /* small text on night panels */
+  --color-sky: #8cc8ff;          /* SPLASH! tag */
+  --color-splash: #1d6fd1;       /* Soaked badge */
+  --color-holly: #c4302b;        /* Holiday hero badge */
+  --color-holly-light: #ff6b6b;  /* Holiday hunt heading on night */
+  --color-gold: #b98500;         /* Super spotter badge */
+
   /* ---- Status badges (fg / bg pairs, all ≥ 4.5:1) ----------------------- */
   --color-together: #17703f;
   --color-together-bg: #ddf3e5;
@@ -125,6 +146,47 @@
   }
   @keyframes spin-cw { to { transform: rotate(360deg); } }
   @keyframes spin-ccw { to { transform: rotate(-360deg); } }
+
+  /* Loader: the sound effect that pops up around the spinning Comet */
+  @keyframes sfx-pop {
+    0% { opacity: 0; transform: scale(0.3) rotate(-15deg); }
+    15% { opacity: 1; transform: scale(1.15) rotate(6deg); }
+    25% { transform: scale(1) rotate(-4deg); }
+    75% { opacity: 1; }
+    100% { opacity: 0; transform: scale(0.9) rotate(-4deg); }
+  }
+  /* Badge collection: the big card sways and its foil slides when nobody is touching it */
+  @keyframes holo-idle {
+    0%, 100% { transform: perspective(900px) rotateX(6deg) rotateY(-10deg); }
+    50% { transform: perspective(900px) rotateX(-4deg) rotateY(10deg); }
+  }
+  @keyframes foil-slide {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(0.4); }
+    50% { opacity: 1; transform: scale(1); }
+  }
+  /* 404: dizzy Comet */
+  @keyframes dizzy-wobble {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+  }
+  /* Shake for a pick */
+  @keyframes hint-wiggle {
+    0%, 100% { transform: rotate(-12deg); }
+    50% { transform: rotate(12deg); }
+  }
+  @keyframes reveal {
+    0% { transform: scale(0.3) rotate(-10deg); opacity: 0; }
+    70% { transform: scale(1.08) rotate(3deg); opacity: 1; }
+    100% { transform: scale(1) rotate(-1deg); }
+  }
+  @keyframes fly-in {
+    0% { transform: translate(-160px, 60px) rotate(-30deg); }
+    100% { transform: translate(0, 0) rotate(0); }
+  }
 }
 
 /* ---- Utilities ---------------------------------------------------------- */

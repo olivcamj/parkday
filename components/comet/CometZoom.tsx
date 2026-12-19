@@ -63,10 +63,10 @@ export function CometZoom({ shouldPlay = defaultShouldPlay }: { shouldPlay?: (fr
           <Sparkle size={d.size} color={d.color} />
         </div>
       ))}
-      <SfxBurst
-        word={WORDS[run.key % WORDS.length]}
-        className={run.forward ? "absolute left-[110px] top-[330px]" : "absolute left-[90px] top-[330px]"}
-      />
+      {/* SfxBurst sets position: relative itself, so a wrapper places it. */}
+      <div className={run.forward ? "absolute left-[110px] top-[330px]" : "absolute left-[90px] top-[330px]"}>
+        <SfxBurst word={WORDS[run.key % WORDS.length]} />
+      </div>
       <div
         className="on-path"
         style={{ offsetPath: `path('${path}')`, animation: `path-travel ${DURATION}s cubic-bezier(.45,.05,.35,1) forwards` }}
